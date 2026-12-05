@@ -3,35 +3,34 @@
  * University header, rendered as the first element inside <body> of every
  * public page, ahead of the theme's own header.
  *
- * Hand-coded rather than left to the Toolkit's ilw-header: the component
- * draws its block I from its CDN, which cannot be relied on for a
- * self-contained plugin, and this markup works whether or not any script
- * runs. The markup and measurements follow the Toolkit's light-DOM header.
+ * In toolkit mode the Toolkit's ilw-header draws the Block I and the Illinois
+ * wordmark, and the site's own identity is passed to its slots, which is how
+ * the OJS branding layer does it. The measurements inside that component are
+ * not reproducible by hand, so using it is what keeps the spacing identical
+ * across the services. The <noscript> copy is the hand-coded equivalent, for
+ * the case where the Toolkit script does not run.
  *
  * @package IopnBrandingPressbooks
  *
  * @var array<string, mixed> $brand See Branding::build().
  */
 
-use IopnBrandingPressbooks\Render\Icons;
+use IopnBrandingPressbooks\Render\Template;
 ?>
 <section class="iopn-brand iopn-brand--header iopn-brand--<?php echo esc_attr( $brand['mode'] ); ?>" aria-label="<?php esc_attr_e( 'University of Illinois header', 'iopn-branding-pressbooks' ); ?>">
-	<header class="iopn-brand__header">
-		<div class="iopn-brand__inner iopn-brand__header-inner">
-			<a class="iopn-brand__illinois" href="<?php echo esc_url( $brand['illinoisHeaderUrl'] ); ?>" aria-label="<?php esc_attr_e( 'University of Illinois Urbana-Champaign', 'iopn-branding-pressbooks' ); ?>">
-				<span class="iopn-brand__block-i"><?php echo Icons::block_i(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
-				<span class="iopn-brand__wordmark"><?php echo Icons::illinois_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
+	<?php if ( 'toolkit' === $brand['mode'] ) : ?>
+		<ilw-header menu="none" source="<?php echo esc_attr( $brand['utmSource'] ); ?>" compact>
+			<a slot="primary-unit" href="<?php echo esc_url( $brand['primaryUnitUrl'] ); ?>"><?php echo esc_html( $brand['primaryUnitName'] ); ?></a>
+			<a slot="site-name" href="<?php echo esc_url( $brand['siteUrl'] ); ?>">
+			<?php if ( $brand['siteMarkUrl'] ) : ?>
+				<img class="iopn-brand__site-mark" src="<?php echo esc_url( $brand['siteMarkUrl'] ); ?>" alt="<?php echo esc_attr( $brand['siteName'] ); ?>" width="103" height="30" decoding="async">
+			<?php else : ?>
+				<?php echo esc_html( $brand['siteName'] ); ?>
+			<?php endif; ?>
 			</a>
-			<div class="iopn-brand__identity">
-				<a class="iopn-brand__primary-unit" href="<?php echo esc_url( $brand['primaryUnitUrl'] ); ?>"><?php echo esc_html( $brand['primaryUnitName'] ); ?></a>
-				<a class="iopn-brand__site-name" href="<?php echo esc_url( $brand['siteUrl'] ); ?>">
-				<?php if ( $brand['siteMarkUrl'] ) : ?>
-					<img class="iopn-brand__site-mark" src="<?php echo esc_url( $brand['siteMarkUrl'] ); ?>" alt="<?php echo esc_attr( $brand['siteName'] ); ?>" width="103" height="30" decoding="async">
-				<?php else : ?>
-					<?php echo esc_html( $brand['siteName'] ); ?>
-				<?php endif; ?>
-				</a>
-			</div>
-		</div>
-	</header>
+		</ilw-header>
+		<noscript><?php echo Template::render( 'static-header', [ 'brand' => $brand, 'id_prefix' => 'iopn-brand-noscript' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the template. ?></noscript>
+	<?php else : ?>
+		<?php echo Template::render( 'static-header', [ 'brand' => $brand, 'id_prefix' => 'iopn-brand-static' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the template. ?>
+	<?php endif; ?>
 </section>
