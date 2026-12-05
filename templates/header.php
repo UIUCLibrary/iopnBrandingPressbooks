@@ -20,7 +20,7 @@ use IopnBrandingPressbooks\Render\Icons;
 		<div class="iopn-brand__inner iopn-brand__header-inner">
 			<a class="iopn-brand__illinois" href="<?php echo esc_url( $brand['illinoisHeaderUrl'] ); ?>" aria-label="<?php esc_attr_e( 'University of Illinois Urbana-Champaign', 'iopn-branding-pressbooks' ); ?>">
 				<span class="iopn-brand__block-i"><?php echo Icons::block_i(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
-				<span class="iopn-brand__wordmark"><?php echo Icons::wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
+				<span class="iopn-brand__wordmark"><?php echo Icons::wordmark_dark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
 			</a>
 			<div class="iopn-brand__identity">
 				<a class="iopn-brand__primary-unit" href="<?php echo esc_url( $brand['primaryUnitUrl'] ); ?>"><?php echo esc_html( $brand['primaryUnitName'] ); ?></a>

@@ -34,28 +34,41 @@ final class Icons {
 	}
 
 	/**
-	 * The "University of Illinois Urbana-Champaign" wordmark, in the colour
-	 * of the surrounding text.
+	 * The IOPN wordmark for dark backgrounds.
+	 *
+	 * The lettering in this variant is white.
 	 *
 	 * @return string
 	 */
 	public static function wordmark(): string {
-		return self::svg( 'assets/images/iopn-wordmark-white.svg', 'iopn-brand__wordmark-svg', 'currentColor' );
+		return self::svg( 'assets/images/iopn-wordmark-white.svg', 'iopn-brand__wordmark-svg' );
 	}
 
 	/**
-	 * Read a bundled SVG and return it inline, decorative and recolourable.
+	 * The IOPN wordmark for light backgrounds.
 	 *
-	 * The file is parsed only far enough to borrow its viewBox and paths, so
-	 * the markup follows the same conventions as block_i() and the output is
-	 * not a verbatim file copy.
+	 * The lettering in this variant is dark navy, so it can sit on the white
+	 * header. Using the white variant there leaves the letters invisible
+	 * against the background.
 	 *
-	 * @param string      $relative   Path inside the plugin.
-	 * @param string      $class      Class for the root element.
-	 * @param string|null $fill       Fill colour, or null to keep the file's own.
 	 * @return string
 	 */
-	private static function svg( string $relative, string $class, ?string $fill ): string {
+	public static function wordmark_dark(): string {
+		return self::svg( 'assets/images/iopn-wordmark-color.svg', 'iopn-brand__wordmark-svg' );
+	}
+
+	/**
+	 * Read a bundled SVG and return it inline and decorative.
+	 *
+	 * The file is parsed only far enough to borrow its viewBox, the group's
+	 * transform and its paths, so the markup follows the same conventions as
+	 * block_i(). Each path keeps its own fill.
+	 *
+	 * @param string $relative Path inside the plugin.
+	 * @param string $class    Class for the root element.
+	 * @return string
+	 */
+	private static function svg( string $relative, string $class ): string {
 		$path = IOPN_BRANDING_PRESSBOOKS_DIR . $relative;
 		if ( ! is_readable( $path ) ) {
 			return '';
@@ -80,13 +93,10 @@ final class Icons {
 			$group_attrs = sprintf( ' transform="%s"', esc_attr( $transform[1] ) );
 		}
 
-		$fill_attr = null === $fill ? '' : sprintf( ' fill="%s"', esc_attr( $fill ) );
-
 		return sprintf(
-			'<svg class="%1$s" xmlns="http://www.w3.org/2000/svg" viewBox="%2$s" aria-hidden="true" focusable="false"%3$s><g%5$s>%4$s</g></svg>',
+			'<svg class="%1$s" xmlns="http://www.w3.org/2000/svg" viewBox="%2$s" aria-hidden="true" focusable="false"><g%4$s>%3$s</g></svg>',
 			esc_attr( $class ),
 			esc_attr( $view_box ),
-			$fill_attr,
 			implode( '', $paths[0] ),
 			$group_attrs
 		);
