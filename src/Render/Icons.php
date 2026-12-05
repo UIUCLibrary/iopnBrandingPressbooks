@@ -68,18 +68,27 @@ final class Icons {
 			$view_box = $matches[1];
 		}
 
-		if ( ! preg_match( '/<g[^>]*>(.*)<\/g>/s', $markup, $group ) || ! preg_match_all( '/<path\b[^>]*\/>/', $group[1], $paths ) ) {
+		if ( ! preg_match( '/<g([^>]*)>(.*)<\/g>/s', $markup, $group ) || ! preg_match_all( '/<path\b[^>]*\/>/', $group[2], $paths ) ) {
 			return '';
+		}
+
+		// The source files draw in Illustrator's y-up coordinates and rely on
+		// the group's transform to flip them into the viewBox. Dropping the
+		// wrapper without its transform renders the wordmark mirrored.
+		$group_attrs = '';
+		if ( preg_match( '/\btransform="([^"]+)"/', $group[1], $transform ) ) {
+			$group_attrs = sprintf( ' transform="%s"', esc_attr( $transform[1] ) );
 		}
 
 		$fill_attr = null === $fill ? '' : sprintf( ' fill="%s"', esc_attr( $fill ) );
 
 		return sprintf(
-			'<svg class="%1$s" xmlns="http://www.w3.org/2000/svg" viewBox="%2$s" aria-hidden="true" focusable="false"%3$s>%4$s</svg>',
+			'<svg class="%1$s" xmlns="http://www.w3.org/2000/svg" viewBox="%2$s" aria-hidden="true" focusable="false"%3$s><g%5$s>%4$s</g></svg>',
 			esc_attr( $class ),
 			esc_attr( $view_box ),
 			$fill_attr,
-			implode( '', $paths[0] )
+			implode( '', $paths[0] ),
+			$group_attrs
 		);
 	}
 }

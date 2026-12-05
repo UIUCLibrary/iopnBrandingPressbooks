@@ -56,7 +56,7 @@ $id_prefix = isset( $id_prefix ) ? $id_prefix : 'iopn-brand-static';
 					<?php foreach ( $campus['sections'] as $index => $section ) : ?>
 						<?php $section_id = $id_prefix . '-campus-' . ( $index + 1 ); ?>
 						<nav class="iopn-brand__campus-section" aria-labelledby="<?php echo esc_attr( $section_id ); ?>">
-							<h2 id="<?php echo esc_attr( $section_id ); ?>"><?php echo esc_html( $section['label'] ); ?></h2>
+							<h2 class="iopn-brand__footer-menu-title" id="<?php echo esc_attr( $section_id ); ?>"><span class="iopn-brand__footer-menu-label"><?php echo esc_html( $section['label'] ); ?></span></h2>
 							<ul>
 								<?php foreach ( $section['links'] as $link ) : ?>
 									<li><a href="<?php echo esc_url( $link['href'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>

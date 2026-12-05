@@ -294,8 +294,34 @@ body > .iopn-brand--footer {
 	margin-bottom: 32px;
 }
 
+/* Themes style bare h2 descendants globally — pressbooks-book draws a rule
+   with h2::before — so the label lives in a span and the plugin's own rule
+   goes on that. Any pseudo-element the theme adds to the heading is cleared. */
 .iopn-brand .iopn-brand__footer-menu h2,
 .iopn-brand .iopn-brand__campus-section h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	color: inherit;
+}
+
+.iopn-brand .iopn-brand__footer-menu h2::before,
+.iopn-brand .iopn-brand__footer-menu h2::after,
+.iopn-brand .iopn-brand__campus-section h2::before,
+.iopn-brand .iopn-brand__campus-section h2::after {
+	content: none;
+	display: none;
+	width: auto;
+	height: auto;
+	margin: 0;
+	border: 0;
+	background: none;
+}
+
+.iopn-brand .iopn-brand__footer-menu-label,
+.iopn-brand .iopn-brand__campus-section .iopn-brand__footer-menu-label {
+	display: inline-block;
 	font: 700 20px/25px var(--iopn-brand-font);
 	padding-bottom: 4px;
 	border-bottom: 1px solid currentColor;
