@@ -4,8 +4,8 @@
  * public page, ahead of the theme's own header.
  *
  * Hand-coded rather than left to the Toolkit's ilw-header: the component
- * draws its block I and wordmark from its CDN, which cannot be relied on for
- * a self-contained plugin, and this markup works whether or not any script
+ * draws its block I from its CDN, which cannot be relied on for a
+ * self-contained plugin, and this markup works whether or not any script
  * runs. The markup and measurements follow the Toolkit's light-DOM header.
  *
  * @package IopnBrandingPressbooks
@@ -20,7 +20,7 @@ use IopnBrandingPressbooks\Render\Icons;
 		<div class="iopn-brand__inner iopn-brand__header-inner">
 			<a class="iopn-brand__illinois" href="<?php echo esc_url( $brand['illinoisHeaderUrl'] ); ?>" aria-label="<?php esc_attr_e( 'University of Illinois Urbana-Champaign', 'iopn-branding-pressbooks' ); ?>">
 				<span class="iopn-brand__block-i"><?php echo Icons::block_i(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
-				<span class="iopn-brand__wordmark"><?php echo Icons::wordmark_dark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
+				<span class="iopn-brand__wordmark"><?php echo Icons::illinois_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
 			</a>
 			<div class="iopn-brand__identity">
 				<a class="iopn-brand__primary-unit" href="<?php echo esc_url( $brand['primaryUnitUrl'] ); ?>"><?php echo esc_html( $brand['primaryUnitName'] ); ?></a>

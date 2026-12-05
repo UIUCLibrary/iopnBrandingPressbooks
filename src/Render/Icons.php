@@ -34,6 +34,43 @@ final class Icons {
 	}
 
 	/**
+	 * The "University of Illinois Urbana-Champaign" wordmark for the header.
+	 *
+	 * Path from the Illinois Web Toolkit's ilw-header (MIT). A single path
+	 * filled with currentColor, so the enclosing link's hover colour
+	 * recolours it. Distinct from the IOPN mark: this one is wide and thin
+	 * (378.6 x 10.1) and sits beside the Block I, whereas the IOPN mark
+	 * (350 x 102) is the site mark below the unit name.
+	 *
+	 * @return string
+	 */
+	public static function illinois_wordmark(): string {
+		return '<svg class="iopn-brand__wordmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378.6 10.1" aria-hidden="true" focusable="false" fill="currentColor">'
+			. '<path d="' . self::illinois_wordmark_path() . '"/>'
+			. '</svg>';
+	}
+
+	/**
+	 * The Illinois wordmark path data, read from the bundled SVG.
+	 *
+	 * @return string
+	 */
+	private static function illinois_wordmark_path(): string {
+		$path = IOPN_BRANDING_PRESSBOOKS_DIR . 'assets/images/illinois-wordmark.svg';
+		if ( ! is_readable( $path ) ) {
+			return '';
+		}
+
+		$markup = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled asset.
+
+		if ( preg_match( '/<path\b[^>]*\bd="([^"]+)"/', $markup, $matches ) ) {
+			return $matches[1];
+		}
+
+		return '';
+	}
+
+	/**
 	 * The IOPN wordmark for dark backgrounds.
 	 *
 	 * The lettering in this variant is white.
@@ -42,19 +79,6 @@ final class Icons {
 	 */
 	public static function wordmark(): string {
 		return self::svg( 'assets/images/iopn-wordmark-white.svg', 'iopn-brand__wordmark-svg' );
-	}
-
-	/**
-	 * The IOPN wordmark for light backgrounds.
-	 *
-	 * The lettering in this variant is dark navy, so it can sit on the white
-	 * header. Using the white variant there leaves the letters invisible
-	 * against the background.
-	 *
-	 * @return string
-	 */
-	public static function wordmark_dark(): string {
-		return self::svg( 'assets/images/iopn-wordmark-color.svg', 'iopn-brand__wordmark-svg' );
 	}
 
 	/**
