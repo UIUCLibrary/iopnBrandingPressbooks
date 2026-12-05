@@ -75,6 +75,49 @@ themes, which is the point of this plugin.
 By git tag. Pin the deployment to a release tag rather than a branch, so a
 network upgrade does not pull in unreleased work.
 
+== Building and releasing ==
+
+This is a WordPress plugin, so the repository root is already a valid,
+installable plugin directory: no build or packaging step is needed, and the tag
+itself is the artifact.
+
+- `main` is for development.
+- `Stable tag:` in this file is the plugin version and must match the git tag
+  (accepting WordPress.org's `X.Y.Z` form, e.g. `3.5.0.0` tag `v3.5.0.0`).
+- Bump `Stable tag:` and add a `== Changelog ==` entry before tagging.
+- Tag the release and push the tag:
+
+    git tag v3.5.0.0 && git push origin v3.5.0.0
+
+- Deployment installs from the tag, never from a branch.
+
+To release:
+
+1. Update `Stable tag:` and `== Changelog ==` in this file.
+2. Merge to `main`.
+3. `git tag v<version> && git push origin v<version>`
+
+=== Testing ===
+
+    php tests/run.php
+
+The suite covers the logic that does not need WordPress: link-list parsing and
+URL allow-listing, campus-footer normalisation and UTM handling, and the
+placement of the injected header and footer fragments. It runs on PHP 8.3.
+
+=== Deployment ===
+
+`ansible-nix` does not currently deploy this plugin. Its
+`iopn-pb-prod.library.illinois.edu` play manages Apache, MariaDB and the
+database backups only; the WordPress tree and its plugins are not managed
+there. Deploying from Ansible is covered by the Pressbooks upgrade work tracked
+in `UIUCLibrary/pressbooks`; until that lands, unpack the tag by hand:
+
+    cd /path/to/wordpress/wp-content/plugins
+    git clone --branch v3.5.0.0 https://github.com/UIUCLibrary/iopnBrandingPressbooks.git iopn-branding-pressbooks
+
+then network-activate it under Network Admin -> Plugins.
+
 == Changelog ==
 
 = 3.5.0.0 =
